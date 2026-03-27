@@ -121,7 +121,7 @@ func (rh *ResourceHandler) RegistryIsAlive(w http.ResponseWriter, r *http.Reques
 	alive := client.IsAlive()
 
 	if !alive {
-		http.Error(w, err.Error(), http.StatusServiceUnavailable)
+		http.Error(w, "registry is not alive", http.StatusServiceUnavailable)
 		return
 	}
 }
